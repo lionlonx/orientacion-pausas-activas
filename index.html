@@ -23,6 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--fs);-webkit-tap-highlight-color:transparent}
 body{overflow:hidden}
+.slide{z-index:1}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 h1,h2,h3{font-family:var(--disp);line-height:1.02;letter-spacing:-.02em}
 h1{font-size:clamp(40px,6.6vw,150px);font-weight:800}
@@ -37,9 +38,9 @@ p{line-height:1.4}
 /* diapositivas */
 .slide{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;gap:1em;padding:var(--pad);padding-bottom:calc(var(--pad) + 64px);overflow-y:auto;overflow-x:hidden}
 .slide.on{display:flex}
-.slide.dark{background:var(--ink);color:var(--paper)}
+.slide.dark{color:var(--paper)}
 .slide.dark .mu{color:#b8ab97}
-.slide.cop{background:var(--cop);color:#fff}
+.slide.cop{color:#fff}
 .slide [data-a]{opacity:0;transform:translateY(24px)}
 .slide.on [data-a]{animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*1s)}
 @keyframes up{to{opacity:1;transform:none}}
@@ -153,7 +154,8 @@ body.navdark #hstat,body.navcop #hstat{background:#ffffff22;color:#fff}
 /* león */
 #leo{position:fixed;right:14px;bottom:60px;width:clamp(120px,10vw,220px);z-index:20;pointer-events:none;transition:opacity .4s}
 #leo svg{width:100%;display:block;overflow:visible}
-body.phone #leo,body.leo-off #leo{opacity:0}
+body.leo-off #leo{opacity:0;pointer-events:none}
+body.phone #leo{width:74px;right:6px;bottom:60px}
 #leo .all{transform-box:view-box;transform-origin:100px 215px;animation:bob 2.6s ease-in-out infinite}
 #leo .head{transform-box:view-box;transform-origin:100px 150px}
 #leo .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
@@ -176,6 +178,41 @@ body.phone #leo,body.leo-off #leo{opacity:0}
   .ring{margin:auto}
 }
 
+
+/* ===== fondo animado ===== */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--paper);transition:background .6s}
+body.navdark #bg{background:var(--ink)}
+body.navcop #bg{background:var(--cop)}
+.blob{position:absolute;width:55vmax;height:55vmax;border-radius:50%;opacity:.32;will-change:transform}
+.b1{background:radial-gradient(circle,#2F6FDB 0,transparent 65%);left:-18vmax;top:-20vmax;animation:drift1 22s ease-in-out infinite alternate}
+.b2{background:radial-gradient(circle,#E9A814 0,transparent 65%);right:-20vmax;top:-10vmax;animation:drift2 26s ease-in-out infinite alternate}
+.b3{background:radial-gradient(circle,#E0563D 0,transparent 65%);right:-12vmax;bottom:-25vmax;animation:drift1 30s ease-in-out infinite alternate-reverse}
+.b4{background:radial-gradient(circle,#2E9E68 0,transparent 65%);left:-15vmax;bottom:-22vmax;animation:drift2 24s ease-in-out infinite alternate-reverse}
+body.navdark .blob{opacity:.22}
+body.navcop .blob{opacity:.25;filter:saturate(.6) brightness(1.4)}
+@keyframes drift1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,12vmax) scale(.9)}}
+.fl{position:absolute;bottom:-12vh;font-family:var(--disp);font-weight:800;opacity:.22;animation:rise linear infinite;will-change:transform}
+body.navdark .fl{opacity:.16;color:#fff}
+@keyframes rise{from{transform:translateY(0) rotate(0)}to{transform:translateY(-125vh) rotate(var(--r,180deg))}}
+/* ===== truco de Leo ===== */
+.truco{display:grid;justify-items:center;gap:.4em}
+.truco svg{height:min(56vh,62vw);width:auto;max-width:100%;display:block;overflow:visible}
+.truco tspan.small{font-size:20px;fill:var(--mu)}
+.truco text{font-family:var(--disp);font-weight:800;font-size:30px;fill:var(--ink)}
+.truco text.small{font-size:20px;fill:var(--mu)}
+.truco .lab{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.truco .armL,.truco .armR{transform-box:view-box;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.truco .armL{transform-origin:259px 234px}.truco .armR{transform-origin:341px 234px}
+.truco .sun{transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.truco.s1 .sun{transform:translateY(-120px)}
+.truco.s1 .armR{transform:rotate(-90deg)}
+.truco.s1 .lE,.truco.s2 .lO,.truco.s3 .lN,.truco.s4 .lS{opacity:1;transform:none}
+.truco.s2 .armL{transform:rotate(90deg)}
+.truco .leoB{transform-box:view-box;transform-origin:300px 310px}
+.truco.s5 .leoB{animation:jump .6s ease-in-out 3}
+.tailB{transform-box:view-box;transform-origin:300px 292px;animation:tail 2s ease-in-out infinite}
+.tcap{font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.6vw,60px);text-align:center;min-height:1.3em}
 /* ===== animaciones extra ===== */
 .slide.on{animation:slideIn .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes slideIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
@@ -218,8 +255,9 @@ body.phone #leo,body.leo-off #leo{opacity:0}
 .emov.go{animation:pop .5s}
 #leoBub{position:fixed;right:22px;bottom:clamp(195px,calc(75px + 10.5vw),310px);max-width:min(30vw,380px);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px 22px 6px 22px;padding:.45em .8em;font-weight:800;font-size:.85em;z-index:22;opacity:0;transform:translateY(10px) scale(.8);transform-origin:bottom right;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 #leoBub.show{opacity:1;transform:none}
-body.phone #leoBub{display:none}
-body.host #leo{pointer-events:auto;cursor:pointer}
+body.phone #leoBub{right:10px;bottom:140px;max-width:62vw;font-size:14px}
+body.leo-off #leoBub{display:none}
+#leo{pointer-events:auto;cursor:pointer}
 #leo.fx-jump .all{animation:jump .6s ease-in-out 2}
 #leo.fx-spin svg{animation:spin360 .9s cubic-bezier(.3,1.3,.5,1)}
 @keyframes spin360{from{transform:rotate(0)}to{transform:rotate(360deg)}}
@@ -232,6 +270,7 @@ body.host .phoneonly{display:none!important}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
 
 <!-- 1 · PORTADA -->
 <section class="slide" data-quien="Todos" data-leo="saluda" data-say="¡Hola! Soy Leo 🦁">
@@ -267,9 +306,39 @@ body.host .phoneonly{display:none!important}
       <span class="tag" data-a>1 · Orientación</span>
       <h2 data-a style="--d:.1">Los puntos cardinales</h2>
       <div class="card" id="roseInfo" data-a style="--d:.2;margin-top:.6em"><p class="lead">👆 Toca un punto de la rosa.</p></div>
-      <div class="card" data-a style="--d:.3;margin-top:.6em;background:#fff6ec;border-color:var(--cop)"><p><b>🙋 Truco del sol:</b> señala con tu brazo derecho por donde sale el sol (Este). Al frente tienes el <b>Norte</b>, a tu izquierda el <b>Oeste</b> y atrás el <b>Sur</b>.</p></div>
     </div>
     <div class="rose" data-a style="--d:.2"><svg id="rose" viewBox="-135 -135 270 270" aria-label="Rosa de los vientos"></svg></div>
+  </div>
+</section>
+
+<!-- 3b · EL TRUCO DE LEO -->
+<section class="slide" data-quien="Santiago y Ashlee" data-leo="off" data-id="truco">
+  <div class="gamehead">
+    <div><span class="tag" data-a>1 · Orientación · sin brújula</span><h2 data-a style="--d:.1">El truco de Leo 🦁☀️</h2></div>
+    <div class="ctrl"><button class="btn cop" id="tPlay">▶ Ver el truco</button></div>
+  </div>
+  <div class="truco s0" id="truco">
+    <svg viewBox="0 0 600 370" aria-label="Leo de espaldas señalando los puntos cardinales">
+      <defs><clipPath id="sky"><rect x="0" y="0" width="600" height="300"/></clipPath></defs>
+      <g clip-path="url(#sky)"><g class="sun"><circle cx="560" cy="345" r="30" fill="#F4B63F"/><g stroke="#F4B63F" stroke-width="5" stroke-linecap="round"><line x1="560" y1="300" x2="560" y2="290"/><line x1="515" y1="345" x2="505" y2="345"/><line x1="528" y1="313" x2="521" y2="306"/><line x1="592" y1="313" x2="599" y2="306"/></g></g></g>
+      <line x1="20" y1="300" x2="580" y2="300" stroke="#d6cab6" stroke-width="4" stroke-linecap="round"/>
+      <g class="leoB">
+        <path class="tailB" d="M300 292C330 320 380 318 392 290" fill="none" stroke="#E9A23B" stroke-width="10" stroke-linecap="round"/><circle cx="394" cy="284" r="12" fill="#B4531A"/>
+        <g class="armL"><rect x="248" y="226" width="22" height="78" rx="11" fill="#F2B544"/><circle cx="259" cy="302" r="14" fill="#F7C85C"/></g>
+        <g class="armR"><rect x="330" y="226" width="22" height="78" rx="11" fill="#F2B544"/><circle cx="341" cy="302" r="14" fill="#F7C85C"/></g>
+        <ellipse cx="300" cy="258" rx="52" ry="48" fill="#E9A23B"/>
+        <ellipse cx="278" cy="304" rx="18" ry="9" fill="#F2B544"/><ellipse cx="322" cy="304" rx="18" ry="9" fill="#F2B544"/>
+        <circle cx="248" cy="98" r="17" fill="#F2B544"/><circle cx="352" cy="98" r="17" fill="#F2B544"/>
+        <g fill="#B4531A" class="maneB"></g>
+        <path d="M282 118q18-14 36 0" fill="none" stroke="#8a3e13" stroke-width="4" stroke-linecap="round"/>
+        <path d="M276 150q24-16 48 0M280 180q20-12 40 0" fill="none" stroke="#8a3e13" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <g class="lab lE"><text x="455" y="248" text-anchor="middle">ESTE</text><path d="M415 262h120" stroke="#E9A814" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9"/></g>
+      <g class="lab lO"><text x="140" y="248" text-anchor="middle">OESTE</text><path d="M185 262H65" stroke="#2E9E68" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9"/></g>
+      <g class="lab lN"><text x="300" y="34" text-anchor="middle">⬆️ NORTE <tspan class="small">(al frente)</tspan></text></g>
+      <g class="lab lS"><text x="300" y="352" text-anchor="middle">⬇️ SUR <tspan class="small">(a tu espalda)</tspan></text></g>
+    </svg>
+    <p class="tcap" id="tCap">Leo está <b>de espaldas</b>, igual que tú. ¡Hazlo con él!</p>
   </div>
 </section>
 
@@ -355,59 +424,17 @@ body.host .phoneonly{display:none!important}
   <div class="card ejemplo" data-a style="--d:.55"><p class="lead"><span class="ico">⚽</span> <b>En un partido:</b> te orientas para ubicar el arco y a tu equipo… y estiras antes y después para no lesionarte.</p></div>
 </section>
 
-<!-- 10 · A JUGAR -->
-<section class="slide cop" data-quien="Todos" data-leo="saluda" data-say="¡A jugar! 🎉">
-  <span class="tag" data-a style="color:#fff">3 · Actividad</span>
-  <h1 data-a style="--d:.1">¡A jugar! 🎉</h1>
-  <p class="lead" data-a style="--d:.2">3 juegos sencillos, de pie y sin materiales: te <b>ubicas</b> mientras haces tu <b>pausa activa</b>.</p>
-  <div class="cols" style="color:var(--ink)">
-    <div class="card tool" data-a style="--d:.3"><div class="ico">🧭</div><h3>Brújula humana</h3><p>Como “Simón dice”, pero con los puntos cardinales.</p></div>
-    <div class="card tool" data-a style="--d:.4"><div class="ico">🪞</div><h3>El espejo</h3><p>En parejas: uno se estira y el otro lo copia.</p></div>
-    <div class="card tool" data-a style="--d:.5"><div class="ico">🎡</div><h3>Ruleta activa</h3><p>La ruleta dice hacia dónde mirar y qué hacer.</p></div>
-  </div>
-</section>
-
 <!-- 11 · JUEGO 1: BRÚJULA HUMANA -->
-<section class="slide dark" data-quien="Santiago y Ashlee" data-leo="salta" data-id="brujula" data-say="¡El tablero es el Norte! 👆">
+<section class="slide dark" data-quien="Todos" data-leo="salta" data-id="brujula" data-say="¡A jugar! El tablero es el Norte 👆">
   <div class="gamehead">
-    <div><span class="tag">Juego 1 · como “Simón dice”</span><h2>🧭 Brújula humana</h2></div>
-    <ul class="rules card"><li>1. Todos de pie. <b>El tablero es el NORTE.</b></li><li>2. Haz lo que diga la pantalla.</li><li>3. Si te equivocas, te sientas. ¡Gana el último de pie!</li></ul>
+    <div><span class="tag">3 · Actividad · como “Simón dice”</span><h2>🧭 Brújula humana activa</h2></div>
+    <ul class="rules card"><li>1. Todos de pie. <b>El tablero es el NORTE.</b></li><li>2. Haz el movimiento hacia donde diga la pantalla.</li><li>3. Si te equivocas, te sientas. ¡Gana el último de pie!</li></ul>
   </div>
   <div class="bwrap">
     <div class="bdir"><svg viewBox="-60 -60 120 120"><circle r="56" fill="#26211c" stroke="#3a332b" stroke-width="4"/><text y="-40" text-anchor="middle" dominant-baseline="central" fill="#2F6FDB" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">N</text><text x="41" text-anchor="middle" dominant-baseline="central" fill="#E9A814" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">E</text><text y="41" text-anchor="middle" dominant-baseline="central" fill="#E0563D" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">S</text><text x="-41" text-anchor="middle" dominant-baseline="central" fill="#2E9E68" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">O</text><g id="bArrow"><path d="M0-34L10 4H-10Z" fill="#F2C14E"/><path d="M0 30L8 4H-8Z" fill="#7d7263"/></g><circle r="5" fill="#fff"/></svg></div>
     <div class="cmd" id="bCmd">¿Listos?</div>
   </div>
   <div class="ctrl hostonly"><button class="btn cop" id="bNew">🔊 Nuevo comando</button><button class="btn ghost" id="bAuto">⏯ Automático</button></div>
-</section>
-
-<!-- 12 · JUEGO 2: ESPEJO -->
-<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-leo="piensa" data-id="espejo" data-say="¡Busca tu pareja! 👯">
-  <div class="gamehead">
-    <div><span class="tag">Juego 2 · en parejas</span><h2>🪞 El espejo</h2></div>
-    <ul class="rules card"><li>1. Hagan parejas, frente a frente.</li><li>2. El <b>guía</b> se mueve lento; el otro lo copia como un espejo.</li><li>3. Cuando suene <b>“¡Cambio!”</b>, cambian de guía.</li></ul>
-  </div>
-  <div class="esp">
-    <div class="ring small"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="eRing" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num" id="eNum">15</div></div>
-    <div>
-      <p class="mu" id="eRound" style="font-weight:800">Ronda 1 de 6</p>
-      <p class="eguia" id="eGuia">Guía: el más alto de la pareja</p>
-      <div class="emov" id="eMov">Estira los brazos al ESTE</div>
-    </div>
-  </div>
-  <div class="ctrl hostonly"><button class="btn cop" id="ePlay">▶ Empezar</button><button class="btn ghost" id="eNext">🔄 ¡Cambio!</button></div>
-</section>
-
-<!-- 13 · JUEGO 3: RULETA ACTIVA -->
-<section class="slide" data-quien="Todos" data-leo="saluda" data-id="ruleta" data-say="¡Que gire, que gire! 🎡">
-  <div class="two" style="align-items:center">
-    <div>
-      <span class="tag">Juego 3 · todos juntos</span><h2>🎡 Ruleta activa</h2>
-      <p class="lead" style="margin-top:.4em">Gira la ruleta: todos <b>miran hacia esa dirección</b> y hacen el <b>ejercicio</b>.</p>
-      <div class="card" style="margin-top:.8em;min-height:4.5em"><div class="result" id="rRes">¡Gira la ruleta!</div></div>
-      <div class="ctrl hostonly" style="justify-content:flex-start;margin-top:.8em"><button class="btn cop" id="rSpin" style="font-size:1.2em">🎡 Girar</button></div>
-    </div>
-    <div class="wheelbox"><div class="pointer"></div><svg viewBox="-110 -110 220 220"><g id="wheel"></g><circle r="14" fill="#191613"/><circle r="6" fill="#fff"/></svg></div>
-  </div>
 </section>
 
 <!-- 14 · CIERRE -->
@@ -461,7 +488,9 @@ function go(i,opts={}){
   $('#barI').style.width=((i+1)/slides.length*100)+'%';
   document.body.classList.toggle('navdark',s.classList.contains('dark'));
   document.body.classList.toggle('navcop',s.classList.contains('cop'));
-  if(HOST){ setLeo(s.dataset.leo); S.slide=i; push(); stopGames(); if(s.dataset.say)setTimeout(()=>{ if(slides[cur]===s)leoSay(s.dataset.say,'fx-jump'); },1100); }
+  setLeo(s.dataset.leo); if(s.dataset.say)setTimeout(()=>{ if(slides[cur]===s)leoSay(s.dataset.say,'fx-jump'); },1100);
+  if(s.dataset.id==='truco')setTimeout(()=>{ if(slides[cur]===s)trucoPlay(); },900); else trucoStop();
+  if(HOST){ S.slide=i; push(); stopGames(); }
   if(s.dataset.id==='fin')setTimeout(confetti,400);
   else if(opts.user && live){ following=false; document.body.classList.remove('following'); }
 }
@@ -477,6 +506,13 @@ document.addEventListener('keydown',e=>{
 let tx=0,ty=0;
 document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1),{user:1});},{passive:true});
+
+
+/* ===== fondo: íconos que flotan ===== */
+(function(){ const bg=$('#bg'), ic=['🧭','N','E','S','O','☀️','💪','⭐','🤸','⬆️','🦁','🌬️'];
+  for(let k=0;k<16;k++){ const e=document.createElement('span'); e.className='fl'; e.textContent=ic[k%ic.length];
+    const dur=18+Math.random()*22; e.style.cssText=`left:${(k/16*100+Math.random()*5).toFixed(1)}%;font-size:${(1.4+Math.random()*2.6).toFixed(1)}em;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;--r:${Math.random()<.5?'-':''}${Math.round(90+Math.random()*270)}deg`;
+    bg.appendChild(e); } })();
 
 /* ===== voz ===== */
 function say(t){ try{ if(!('speechSynthesis' in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='es-CO'; u.rate=1.02; const v=speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang)); if(v)u.voice=v; speechSynthesis.speak(u);}catch(e){} }
@@ -557,7 +593,7 @@ if(HOST){
 rutDraw(0,RUT[0][2]*1000,false);
 
 /* ===== juego 1: brújula humana ===== */
-const BCMDS=['¡Mira al ESTE!','¡Mira al OESTE!','¡Mira al SUR!','¡Mira al NORTE!','¡Señala el NORESTE!','¡Señala el SUROESTE!','¡Gira 180 grados!','¡Brazo derecho al ESTE!','¡Brazo izquierdo al NORTE!','¡Estira los brazos al OESTE!','¡Inclina la cabeza al ESTE!','¡Da un paso al SUR!','¡Salta mirando al NORTE!','¡Señala el NOROESTE!','¡Mano derecha al SUR!'];
+const BCMDS=['¡Mira al ESTE!','¡Mira al OESTE!','¡Mira al SUR!','¡Mira al NORTE!','¡Señala el NORESTE!','¡Señala el SUROESTE!','¡Gira 180 grados!','¡Brazos al cielo mirando al NORTE!','¡Gira el tronco hacia el ESTE!','¡Círculos de hombros mirando al SUR!','¡Inclina la cabeza hacia el OESTE!','¡Toca tus rodillas mirando al NORESTE!','¡Brazo derecho al ESTE y estira!','¡Marcha en tu puesto mirando al OESTE!','¡Respira profundo mirando al NORTE!','¡Salta mirando al SUR!']
 let bAutoT=null;
 const DIRS=[['NORESTE',45],['SURESTE',135],['SUROESTE',225],['NOROESTE',315],['NORTE',0],['OESTE',270],['ESTE',90],['SUR',180]];
 let arrowAng=0;
@@ -571,68 +607,39 @@ if(HOST){
   $('#bAuto').onclick=()=>{ if(bAutoT)bStop(); else { bNew(); bAutoT=setInterval(bNew,4500); $('#bAuto').classList.add('on'); $('#bAuto').textContent='⏸ Parar'; } };
 }
 
-/* ===== juego 2: ruleta activa ===== */
-const RUL=[
-  ['N','NORTE','Brazos al cielo, estira 10 segundos'],
-  ['NE','NORESTE','5 círculos de hombros hacia atrás'],
-  ['E','ESTE','Gira el tronco a un lado y al otro'],
-  ['SE','SURESTE','Marcha en tu puesto 10 segundos'],
-  ['S','SUR','Baja a tocar tus rodillas y sube lento'],
-  ['SO','SUROESTE','Oreja al hombro, un lado y el otro'],
-  ['O','OESTE','Brazo estirado al frente, dedos hacia ti'],
-  ['NO','NOROESTE','Respira profundo 3 veces']
-];
-const RCOL=['#2F6FDB','#6C93DE','#E9A814','#D9932B','#E0563D','#C7553F','#2E9E68','#3F7F5E'];
-(function(){
-  let h=''; const r=100;
-  RUL.forEach((x,i)=>{ const a0=(i*45-22.5-90)*Math.PI/180, a1=(i*45+22.5-90)*Math.PI/180;
-    h+=`<path d="M0 0L${(Math.cos(a0)*r).toFixed(2)} ${(Math.sin(a0)*r).toFixed(2)}A${r} ${r} 0 0 1 ${(Math.cos(a1)*r).toFixed(2)} ${(Math.sin(a1)*r).toFixed(2)}Z" fill="${RCOL[i]}" stroke="#fff" stroke-width="2"/>`;
-    h+=`<text transform="rotate(${i*45}) translate(0 -66)" text-anchor="middle" dominant-baseline="central" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="${x[0].length>1?18:26}" fill="#fff">${x[0]}</text>`; });
-  h+='<circle r="100" fill="none" stroke="#191613" stroke-width="4"/>';
-  $('#wheel').innerHTML=h;
-})();
-let wheelAng=0, rTimer=null;
-function rulShow(i){ const x=RUL[i]; $('#rRes').innerHTML=`Miren al <span style="color:${RCOL[i]}">${x[1]}</span>:<br>${x[2]}`; }
-function rulApply(ang,i,spinning){ $('#wheel').style.transform=`rotate(${ang}deg)`; clearTimeout(rTimer);
-  if(spinning){ $('#rRes').textContent='Girando… 🎡'; rTimer=setTimeout(()=>{rulShow(i); if(HOST){say('Miren al '+RUL[i][1]+'. '+RUL[i][2]); leoSay('¡Todos al '+RUL[i][1]+'! 💪','fx-spin');}},4300); } else rulShow(i); }
-if(HOST)$('#rSpin').onclick=()=>{ const i=Math.floor(Math.random()*8); const target=(360-i*45)%360; const base=Math.ceil(wheelAng/360)*360; wheelAng=base+360*5+target+(Math.random()*16-8); S.rul={ang:wheelAng,i,t:Date.now()}; rulApply(wheelAng,i,true); push(); };
-
-/* ===== juego 2: el espejo ===== */
-const ESP=['Estira los brazos al ESTE','Inclina la cabeza hacia el NORTE','Gira el tronco al OESTE','Sube los hombros… y suéltalos','Brazos arriba, ¡crece!','Mano derecha al SUR, mano izquierda al NORTE'];
-const GUIA=['Guía: el más alto de la pareja','Guía: el otro 🔄','Guía: quien tenga el cabello más largo','Guía: el otro 🔄','Guía: quien cumpla años primero','Guía: el otro 🔄'];
-const EDUR=15000;
-const E={i:0,run:false,end:0,left:EDUR};
-function espDraw(i,leftMs){
-  const left=Math.max(0,leftMs);
-  $('#eRound').textContent='Ronda '+(i+1)+' de '+ESP.length; $('#eGuia').textContent=GUIA[i];
-  const mv=$('#eMov'); if(mv.textContent!==ESP[i]){ mv.textContent=ESP[i]; mv.classList.remove('go'); void mv.offsetWidth; mv.classList.add('go'); }
-  $('#eNum').textContent=Math.ceil(left/1000); $('#eRing').style.strokeDashoffset=(326.7*(1-left/EDUR)).toFixed(1);
-}
-function espPush(){ S.esp={i:E.i,run:E.run,left:E.run?E.end-Date.now():E.left}; push(); espDraw(E.i,S.esp.left); if(HOST)$('#ePlay').textContent=E.run?'⏸ Pausa':'▶ '+(E.left<EDUR?'Seguir':'Empezar'); }
-function espRound(i){ E.i=i%ESP.length; E.left=EDUR; E.end=Date.now()+EDUR; say('¡Cambio! '+GUIA[E.i].replace('🔄','')+'. '+ESP[E.i]); if(i>0)leoSay('¡Cambio! 🔄','fx-spin'); espPush(); }
-function espStop(){ if(!E.run)return; E.left=E.end-Date.now(); E.run=false; espPush(); }
-if(HOST){
-  $('#ePlay').onclick=()=>{ if(E.run){espStop();return;} E.run=true; if(E.left>=EDUR){ E.end=Date.now()+EDUR; say(GUIA[E.i]+'. '+ESP[E.i]); } else E.end=Date.now()+E.left; espPush(); };
-  $('#eNext').onclick=()=>{ E.run=true; espRound(E.i+1); };
-  setInterval(()=>{ if(!E.run)return; const left=E.end-Date.now(); if(left<=0){ if(E.i<ESP.length-1)espRound(E.i+1); else { E.run=false; E.left=EDUR; E.i=0; espPush(); say('¡Muy bien, parejas! Un aplauso.'); leoSay('¡Excelente! 👏','fx-spin'); } } else espDraw(E.i,left); },200);
-}
-espDraw(0,EDUR);
-function stopGames(){ if(!HOST)return; const id=slides[cur].dataset.id; if(id!=='brujula')bStop(); if(id!=='espejo')espStop(); }
+function stopGames(){ if(!HOST)return; if(slides[cur].dataset.id!=='brujula')bStop(); }
 
 /* ===== león que habla ===== */
 const LEO_TIPS=['¡Recuerda respirar! 🌬️','¿Ya te estiraste hoy? 🙆','¡Endereza la espalda! 🧍','El sol sale por el Este ☀️','¡Toma agüita! 💧','¡Grrr! Aquí estoy atento 🦁'];
 const LEO_CLICK=['¡Grrr! 🦁','¡Jaja, cosquillas! 😆','¡Soy Leo, el león orientado!','¡A moverse! 💪','¿Dónde queda el Norte? 🧭'];
 let leoT=null, leoLast=Date.now();
 function leoSay(t,fx='fx-jump',ms=3800){
-  if(!HOST)return; const b=$('#leoBub'), L=$('#leo'); leoLast=Date.now();
+  const b=$('#leoBub'), L=$('#leo'); leoLast=Date.now();
   b.textContent=t; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
   L.classList.remove('fx-jump','fx-spin','fx-roar'); void L.offsetWidth; if(fx)L.classList.add(fx);
   clearTimeout(leoT); leoT=setTimeout(()=>{b.classList.remove('show');L.classList.remove('fx-jump','fx-spin','fx-roar');},ms);
 }
-if(HOST){
+{
   $('#leo').addEventListener('click',()=>leoSay(pick(LEO_CLICK),pick(['fx-jump','fx-spin','fx-roar'])));
   setInterval(()=>{ if(Date.now()-leoLast>40000 && !document.body.classList.contains('leo-off')) leoSay(pick(LEO_TIPS),'fx-jump'); },5000);
 }
+
+
+/* ===== el truco de Leo ===== */
+(function(){ let m=''; for(let k=0;k<16;k++){const a=k/16*Math.PI*2; m+=`<circle cx="${(300+Math.cos(a)*64).toFixed(1)}" cy="${(150+Math.sin(a)*64).toFixed(1)}" r="20"/>`;} $('.maneB').innerHTML=m+'<circle cx="300" cy="150" r="66"/>'; })();
+const TSTEPS=[
+  ['Leo está <b>de espaldas</b>, igual que tú. ¡Hazlo con él!','Estoy de espaldas, igual que tú. Hazlo conmigo.'],
+  ['1. Brazo <b>derecho</b> hacia donde sale el sol: <b style="color:#E9A814">ESTE</b> ☀️','Brazo derecho hacia donde sale el sol: Este.'],
+  ['2. Brazo <b>izquierdo</b>: <b style="color:#2E9E68">OESTE</b> 🌇','Brazo izquierdo: Oeste.'],
+  ['3. Al <b>frente</b> tienes el <b style="color:#2F6FDB">NORTE</b> ⬆️','Al frente tienes el Norte.'],
+  ['4. Y a tu <b>espalda</b>, el <b style="color:#E0563D">SUR</b> ⬇️','Y a tu espalda, el Sur.'],
+  ['¡Listo! Ya te orientas <b>sin brújula</b> 🎉','¡Listo! Ya te orientas sin brújula.']
+];
+let tT=null;
+function trucoStep(k){ const t=$('#truco'); t.className='truco'; for(let n=0;n<=k;n++)t.classList.add('s'+n); $('#tCap').innerHTML=TSTEPS[k][0]; if(HOST)say(TSTEPS[k][1]); }
+function trucoStop(){ clearTimeout(tT); }
+function trucoPlay(){ trucoStop(); let k=0; const run=()=>{ trucoStep(k); if(k<TSTEPS.length-1){ k++; tT=setTimeout(run,k===1?2600:3300); } }; run(); }
+$('#tPlay').onclick=trucoPlay;
 
 /* ===== confeti ===== */
 function confetti(){
@@ -679,11 +686,9 @@ function phoneState(st){
   if(following){ document.body.classList.add('following'); if(st.slide!==cur)go(st.slide||0); }
   if(st.rut){ phRut={i:st.rut.i,run:st.rut.run,end:Date.now()+st.rut.left}; rutDraw(st.rut.i,st.rut.left,st.rut.run); }
   if(st.bcmd&&st.bcmd!==lastB){ lastB=st.bcmd; showCmd(st.bcmd); }
-  if(st.rul&&st.rul.t!==lastRul){ lastRul=st.rul.t; rulApply(st.rul.ang,st.rul.i,!firstMsg); }
-  if(st.esp){ if(phEsp&&st.esp.i!==phEsp.i&&!firstMsg&&navigator.vibrate)navigator.vibrate(150); phEsp={i:st.esp.i,run:st.esp.run,end:Date.now()+st.esp.left}; espDraw(st.esp.i,st.esp.left); }
   firstMsg=false;
 }
-setInterval(()=>{ if(HOST)return; if(phRut&&phRut.run)rutDraw(phRut.i,phRut.end-Date.now(),true); if(phEsp&&phEsp.run)espDraw(phEsp.i,phEsp.end-Date.now()); },250);
+setInterval(()=>{ if(HOST)return; if(phRut&&phRut.run)rutDraw(phRut.i,phRut.end-Date.now(),true); },250);
 
 if(HOST) hostInit();
 else { const room=P.get('sala'); if(room&&/^\d{4}$/.test(room)){ document.body.classList.add('following'); phoneConnect(room); } }
