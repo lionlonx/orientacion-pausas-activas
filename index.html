@@ -158,7 +158,10 @@ body.navdark #nav .nb{background:var(--paper);color:var(--ink)}
 #nav .bar{flex:1;height:6px;border-radius:9px;background:#0001;overflow:hidden}
 body.navdark #nav .bar{background:#fff2}
 #nav .bar i{display:block;height:100%;background:var(--cop);width:0;transition:width .4s}
-#nav .who{font-weight:800;white-space:nowrap}
+#nav .who{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:600px){#nav .bar{display:none}#nav .who{flex:1}}
+body.phone .slide [data-a]{opacity:1;transform:none;animation:none!important}
+@media (prefers-reduced-motion:reduce){.slide [data-a]{opacity:1;transform:none;animation:none!important}}
 #nav .cnt{opacity:.6;font-weight:700;white-space:nowrap}
 #follow{display:none;padding:8px 12px;border-radius:12px;background:var(--cop);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
 body.phone.live:not(.following) #follow{display:block}
@@ -257,12 +260,12 @@ body.host .phoneonly{display:none!important}
 <body>
 
 <!-- 1 · PORTADA + UNIRSE -->
-<section class="slide" data-quien="Santiago" data-hilo="saluda" data-dice="¡Hola! Escanea el código 📱">
+<section class="slide" data-quien="Todos" data-hilo="saluda" data-dice="¡Hola! Escanea el código 📱">
   <div class="two">
     <div>
       <span class="tag" data-a>SENA · Exposición</span>
       <h1 data-a style="--d:.1">Orientación<br><span class="hl">y Pausas activas</span></h1>
-      <div class="names" data-a style="--d:.3;margin-top:1em"><span>Ashlee Novoa Díaz</span><span>Santiago León Alba</span><span>Juan Manuel Hurtado</span></div>
+      <div class="names" data-a style="--d:.3;margin-top:1em"><span>Ashlee Novoa Díaz</span><span>Santiago León Alba</span><span>Juan Manuel Hurtado</span><span>Juan Camargo</span></div>
       <p class="lead phoneonly" data-a style="--d:.4;margin-top:1em">Toca <b>“Unirme al rally”</b> arriba para jugar al final.</p>
     </div>
     <div class="hostonly" data-a style="--d:.3;text-align:center">
@@ -273,7 +276,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 2 · ORIENTACIÓN -->
-<section class="slide" data-quien="Ashlee" data-hilo="senala" data-dice="Toca los puntos 👆">
+<section class="slide" data-quien="Santiago y Ashlee" data-hilo="senala" data-dice="Toca los puntos 👆">
   <div class="two">
     <div>
       <span class="tag" data-a>1 · Orientación</span>
@@ -285,7 +288,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 3 · CÓMO ORIENTARSE -->
-<section class="slide" data-quien="Ashlee" data-hilo="explica" data-dice="¡Pónganse de pie!">
+<section class="slide" data-quien="Santiago y Ashlee" data-hilo="explica" data-dice="¡Pónganse de pie!">
   <span class="tag" data-a>1 · Orientación</span>
   <h2 data-a style="--d:.1">3 formas de orientarte</h2>
   <div class="cols three">
@@ -297,7 +300,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 4 · CARRERA DE ORIENTACIÓN -->
-<section class="slide dark" data-quien="Ashlee" data-hilo="animo" data-dice="¡Corre con la cabeza!">
+<section class="slide dark" data-quien="Santiago y Ashlee" data-hilo="animo" data-dice="¡Corre con la cabeza!">
   <span class="tag" data-a>1 · Orientación</span>
   <h2 data-a style="--d:.1">El deporte de orientación</h2>
   <div class="row" data-a style="--d:.2;gap:1.4em;flex-wrap:nowrap">
@@ -310,7 +313,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 5 · PAUSAS ACTIVAS -->
-<section class="slide" data-quien="Juan Manuel" data-hilo="explica" data-dice="¡Ahora, a mover el cuerpo!">
+<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-hilo="explica" data-dice="¡Ahora, a mover el cuerpo!">
   <span class="tag" data-a>2 · Pausas activas</span>
   <h2 data-a style="--d:.1">Una <span class="hl">pausa activa</span> es…</h2>
   <p class="lead" data-a style="--d:.2">un descanso corto para <b>estirar y mover el cuerpo</b> durante el trabajo o el estudio.</p>
@@ -322,7 +325,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 6 · BENEFICIOS -->
-<section class="slide" data-quien="Juan Manuel" data-hilo="feliz" data-dice="Toca las tarjetas 👆">
+<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-hilo="feliz" data-dice="Toca las tarjetas 👆">
   <span class="tag" data-a>2 · Pausas activas</span>
   <h2 data-a style="--d:.1">¿Para qué sirven?</h2>
   <div class="cols four">
@@ -334,7 +337,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 7 · REGLAS -->
-<section class="slide" data-quien="Juan Manuel" data-hilo="concentra" data-dice="3 reglas, nada más.">
+<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-hilo="concentra" data-dice="3 reglas, nada más.">
   <span class="tag" data-a>2 · Pausas activas</span>
   <h2 data-a style="--d:.1">3 reglas de oro</h2>
   <div class="cols three">
@@ -345,7 +348,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 8 · RUTINA -->
-<section class="slide" data-quien="Juan Manuel" data-hilo="animo" data-dice="¡Todos de pie!" data-id="rutina">
+<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-hilo="animo" data-dice="¡Todos de pie!" data-id="rutina">
   <span class="tag" data-a>¡Todos de pie!</span>
   <h2 data-a style="--d:.1">Pausa activa · 90 segundos</h2>
   <div class="rut" data-a style="--d:.2">
@@ -366,7 +369,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 9 · RALLY -->
-<section class="slide cop" data-quien="Santiago" data-hilo="aplaude" data-dice="¡A jugar!">
+<section class="slide cop" data-quien="Todos" data-hilo="aplaude" data-dice="¡A jugar!">
   <span class="tag" data-a style="color:#fff">3 · Actividad</span>
   <h1 data-a style="--d:.1">Rally Brújula Activa</h1>
   <div class="cols three" style="color:var(--ink)">
@@ -382,7 +385,7 @@ body.host .phoneonly{display:none!important}
   <h1 data-a>¡Gracias!</h1>
   <p class="lead" data-a style="--d:.15">🧭 Orientarte es saber dónde estás y a dónde vas.<br>⏱️ 5–10 minutos de pausa cada 2 horas cuidan tu cuerpo.</p>
   <h2 class="hl" data-a style="--d:.3">¿Preguntas?</h2>
-  <p class="mu" data-a style="--d:.4">Ashlee Novoa Díaz · Santiago León Alba · Juan Manuel Hurtado</p>
+  <p class="mu" data-a style="--d:.4">Ashlee Novoa Díaz · Santiago León Alba · Juan Manuel Hurtado · Juan Camargo</p>
 </section>
 
 <!-- barra inferior -->
