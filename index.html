@@ -35,7 +35,7 @@ p{line-height:1.4}
 .lead{font-size:clamp(20px,2vw,48px);font-weight:600;line-height:1.3;max-width:26em}
 
 /* diapositivas */
-.slide{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;gap:1em;padding:var(--pad);padding-bottom:calc(var(--pad) + 64px);overflow-y:auto}
+.slide{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;gap:1em;padding:var(--pad);padding-bottom:calc(var(--pad) + 64px);overflow-y:auto;overflow-x:hidden}
 .slide.on{display:flex}
 .slide.dark{background:var(--ink);color:var(--paper)}
 .slide.dark .mu{color:#b8ab97}
@@ -175,6 +175,58 @@ body.phone #leo,body.leo-off #leo{opacity:0}
   .slide{justify-content:flex-start;padding-top:56px}
   .ring{margin:auto}
 }
+
+/* ===== animaciones extra ===== */
+.slide.on{animation:slideIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.slide::before{content:'';position:fixed;right:-9vw;top:-9vw;width:36vw;height:36vw;pointer-events:none;opacity:.07;z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23E0763A'%3E%3Cpath d='M0-48L6-6 0 0-6-6Z'/%3E%3Cpath d='M0 48L6 6 0 0-6 6Z'/%3E%3Cpath d='M48 0L6 6 0 0 6-6Z'/%3E%3Cpath d='M-48 0L-6 6 0 0-6-6Z'/%3E%3C/g%3E%3Ccircle r='46' fill='none' stroke='%23E0763A' stroke-width='2'/%3E%3C/svg%3E") no-repeat center/contain;
+  animation:spin 70s linear infinite}
+.slide.dark::before{opacity:.1}.slide.cop::before{filter:brightness(3);opacity:.15}
+.slide>*{position:relative;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ico{display:inline-block;animation:float 3.2s ease-in-out infinite}
+.cols>*:nth-child(2) .ico{animation-delay:-.8s}.cols>*:nth-child(3) .ico{animation-delay:-1.6s}.cols>*:nth-child(4) .ico{animation-delay:-2.4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-4deg)}}
+.card.tool,.card.sport{transition:transform .25s,box-shadow .25s}
+.card.tool:hover,.card.sport:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 14px 30px #0002}
+.slide.on h2 .hl{background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 95%/0% .14em;animation:under .9s .7s forwards}
+@keyframes under{to{background-size:100% .14em}}
+.slide.on .rose svg{animation:roseIn 1.3s cubic-bezier(.2,.8,.2,1)}
+@keyframes roseIn{from{transform:rotate(-200deg) scale(.6);opacity:0}}
+.slide.on .fase{animation:bounceIn .7s cubic-bezier(.3,1.6,.5,1) both}
+.slide.on .fase:nth-child(2){animation-delay:.15s}.slide.on .fase:nth-child(3){animation-delay:.3s}.slide.on .fase:nth-child(4){animation-delay:.45s}
+@keyframes bounceIn{from{transform:scale(.3) translateY(40px);opacity:0}}
+.flip:not(.on) .in{animation:wiggle 4s ease-in-out infinite}
+.cols>.flip:nth-child(2) .in{animation-delay:-1s}.cols>.flip:nth-child(3) .in{animation-delay:-2s}.cols>.flip:nth-child(4) .in{animation-delay:-3s}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}94%{transform:rotate(3deg)}}
+.ticks{display:grid;gap:.45em;margin-top:.5em}
+.ticks li{list-style:none;padding-left:1.7em;position:relative;font-size:1.05em}
+.ticks li::before{content:'✓';position:absolute;left:0;top:-.05em;width:1.25em;height:1.25em;border-radius:50%;background:var(--cop);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85em}
+.slide.on .ticks li{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .ticks li:nth-child(1){animation-delay:.5s}.slide.on .ticks li:nth-child(2){animation-delay:.7s}.slide.on .ticks li:nth-child(3){animation-delay:.9s}
+.sport h3{font-size:1.5em}
+.ejemplo{background:var(--cop)!important;border-color:var(--cop)!important;color:#fff!important}
+.bwrap{display:grid;grid-template-columns:auto 1fr;gap:1em;align-items:center}
+.bdir{width:clamp(110px,15vw,300px)}
+.bdir svg{width:100%;display:block}
+#bArrow{transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.esp{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,60px);align-items:center}
+.ring.small{width:clamp(130px,16vw,320px)}
+.eguia{font-weight:800;font-size:1.3em;color:var(--cop)}
+.emov{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,110px);line-height:1.05}
+.emov.go{animation:pop .5s}
+#leoBub{position:fixed;right:22px;bottom:clamp(195px,calc(75px + 10.5vw),310px);max-width:min(30vw,380px);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px 22px 6px 22px;padding:.45em .8em;font-weight:800;font-size:.85em;z-index:22;opacity:0;transform:translateY(10px) scale(.8);transform-origin:bottom right;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#leoBub.show{opacity:1;transform:none}
+body.phone #leoBub{display:none}
+body.host #leo{pointer-events:auto;cursor:pointer}
+#leo.fx-jump .all{animation:jump .6s ease-in-out 2}
+#leo.fx-spin svg{animation:spin360 .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes spin360{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#leo.fx-roar .head{animation:roar .9s ease-in-out}
+@keyframes roar{0%,100%{transform:scale(1)}30%,60%{transform:scale(1.15) rotate(-4deg)}}
+#confe{position:fixed;inset:0;pointer-events:none;z-index:55}
+@media (max-width:820px){.bwrap,.esp{grid-template-columns:1fr;justify-items:center;text-align:center}}
 body.phone .hostonly{display:none!important}
 body.host .phoneonly{display:none!important}
 </style>
@@ -182,7 +234,7 @@ body.host .phoneonly{display:none!important}
 <body>
 
 <!-- 1 · PORTADA -->
-<section class="slide" data-quien="Todos" data-leo="saluda">
+<section class="slide" data-quien="Todos" data-leo="saluda" data-say="¡Hola! Soy Leo 🦁">
   <div class="two">
     <div>
       <span class="tag" data-a>SENA · Exposición</span>
@@ -209,7 +261,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 3 · PUNTOS CARDINALES -->
-<section class="slide" data-quien="Santiago y Ashlee" data-leo="saluda">
+<section class="slide" data-quien="Santiago y Ashlee" data-leo="saluda" data-say="¡Toca la rosa! 👆">
   <div class="two">
     <div>
       <span class="tag" data-a>1 · Orientación</span>
@@ -247,7 +299,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 6 · PARA QUÉ SIRVEN -->
-<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-leo="salta">
+<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-leo="salta" data-say="¡Voltea las tarjetas! 👆">
   <span class="tag" data-a>2 · Pausas activas</span>
   <h2 data-a style="--d:.1">¿Para qué sirven? <span class="mu" style="font-size:.4em">toca cada tarjeta</span></h2>
   <div class="cols four">
@@ -272,7 +324,7 @@ body.host .phoneonly{display:none!important}
 </section>
 
 <!-- 8 · RUTINA -->
-<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-leo="salta">
+<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-leo="salta" data-say="¡Todos de pie! 💪">
   <span class="tag" data-a>¡Todos de pie!</span>
   <h2 data-a style="--d:.1">Hagamos una · 90 segundos</h2>
   <div class="rut" data-a style="--d:.2">
@@ -292,33 +344,64 @@ body.host .phoneonly{display:none!important}
   </div>
 </section>
 
-<!-- 9 · A JUGAR -->
-<section class="slide cop" data-quien="Todos" data-leo="saluda">
+<!-- 9 · EN EL DEPORTE -->
+<section class="slide dark" data-quien="Todos" data-leo="salta" data-say="¡Esta es mi parte favorita! ⚽">
+  <span class="tag" data-a>Las dos juntas</span>
+  <h2 data-a style="--d:.1">¿Por qué son importantes <span class="hl">en el deporte</span>?</h2>
+  <div class="two" style="align-items:stretch">
+    <div class="card sport" data-a style="--d:.2"><h3><span class="ico">🧭</span> Orientación</h3><ul class="ticks"><li>Te ubicas en la cancha o en la pista.</li><li>Sabes dónde están tu equipo y el rival.</li><li>Anticipas jugadas y decides rápido.</li></ul></div>
+    <div class="card sport" data-a style="--d:.35"><h3><span class="ico">🤸</span> Pausas activas</h3><ul class="ticks"><li>Preparan el cuerpo antes del esfuerzo.</li><li>Previenen lesiones y calambres.</li><li>Ayudan a recuperarte después.</li></ul></div>
+  </div>
+  <div class="card ejemplo" data-a style="--d:.55"><p class="lead"><span class="ico">⚽</span> <b>En un partido:</b> te orientas para ubicar el arco y a tu equipo… y estiras antes y después para no lesionarte.</p></div>
+</section>
+
+<!-- 10 · A JUGAR -->
+<section class="slide cop" data-quien="Todos" data-leo="saluda" data-say="¡A jugar! 🎉">
   <span class="tag" data-a style="color:#fff">3 · Actividad</span>
   <h1 data-a style="--d:.1">¡A jugar! 🎉</h1>
-  <p class="lead" data-a style="--d:.2">3 juegos que unen los dos temas: te <b>ubicas</b> con los puntos cardinales mientras haces tu <b>pausa activa</b>.</p>
+  <p class="lead" data-a style="--d:.2">3 juegos sencillos, de pie y sin materiales: te <b>ubicas</b> mientras haces tu <b>pausa activa</b>.</p>
   <div class="cols" style="color:var(--ink)">
-    <div class="card tool" data-a style="--d:.3"><div class="ico">🧭</div><h3>Brújula humana</h3><p>Obedece la dirección… ¡sin equivocarte!</p></div>
-    <div class="card tool" data-a style="--d:.4"><div class="ico">🎡</div><h3>Ruleta activa</h3><p>La ruleta elige hacia dónde mirar y qué ejercicio hacer.</p></div>
-    <div class="card tool" data-a style="--d:.5"><div class="ico">🧊</div><h3>Congelados</h3><p>Baila con la música y congélate en la pose que salga.</p></div>
+    <div class="card tool" data-a style="--d:.3"><div class="ico">🧭</div><h3>Brújula humana</h3><p>Como “Simón dice”, pero con los puntos cardinales.</p></div>
+    <div class="card tool" data-a style="--d:.4"><div class="ico">🪞</div><h3>El espejo</h3><p>En parejas: uno se estira y el otro lo copia.</p></div>
+    <div class="card tool" data-a style="--d:.5"><div class="ico">🎡</div><h3>Ruleta activa</h3><p>La ruleta dice hacia dónde mirar y qué hacer.</p></div>
   </div>
 </section>
 
-<!-- 10 · JUEGO 1: BRÚJULA HUMANA -->
-<section class="slide dark" data-quien="Santiago y Ashlee" data-leo="off" data-id="brujula">
+<!-- 11 · JUEGO 1: BRÚJULA HUMANA -->
+<section class="slide dark" data-quien="Santiago y Ashlee" data-leo="salta" data-id="brujula" data-say="¡El tablero es el Norte! 👆">
   <div class="gamehead">
-    <div><span class="tag">Juego 1</span><h2>🧭 Brújula humana</h2></div>
-    <ul class="rules card"><li>1. Todos de pie. <b>El tablero es el NORTE.</b></li><li>2. Haz lo que diga la pantalla, rápido.</li><li>3. Si te equivocas, te sientas. ¡Gana el último de pie!</li></ul>
+    <div><span class="tag">Juego 1 · como “Simón dice”</span><h2>🧭 Brújula humana</h2></div>
+    <ul class="rules card"><li>1. Todos de pie. <b>El tablero es el NORTE.</b></li><li>2. Haz lo que diga la pantalla.</li><li>3. Si te equivocas, te sientas. ¡Gana el último de pie!</li></ul>
   </div>
-  <div class="cmd" id="bCmd">¿Listos?</div>
+  <div class="bwrap">
+    <div class="bdir"><svg viewBox="-60 -60 120 120"><circle r="56" fill="#26211c" stroke="#3a332b" stroke-width="4"/><text y="-40" text-anchor="middle" dominant-baseline="central" fill="#2F6FDB" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">N</text><text x="41" text-anchor="middle" dominant-baseline="central" fill="#E9A814" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">E</text><text y="41" text-anchor="middle" dominant-baseline="central" fill="#E0563D" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">S</text><text x="-41" text-anchor="middle" dominant-baseline="central" fill="#2E9E68" font-weight="800" font-size="14" font-family="Bricolage Grotesque,sans-serif">O</text><g id="bArrow"><path d="M0-34L10 4H-10Z" fill="#F2C14E"/><path d="M0 30L8 4H-8Z" fill="#7d7263"/></g><circle r="5" fill="#fff"/></svg></div>
+    <div class="cmd" id="bCmd">¿Listos?</div>
+  </div>
   <div class="ctrl hostonly"><button class="btn cop" id="bNew">🔊 Nuevo comando</button><button class="btn ghost" id="bAuto">⏯ Automático</button></div>
 </section>
 
-<!-- 11 · JUEGO 2: RULETA ACTIVA -->
-<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-leo="off" data-id="ruleta">
+<!-- 12 · JUEGO 2: ESPEJO -->
+<section class="slide" data-quien="Juan Manuel y Juan Camargo" data-leo="piensa" data-id="espejo" data-say="¡Busca tu pareja! 👯">
+  <div class="gamehead">
+    <div><span class="tag">Juego 2 · en parejas</span><h2>🪞 El espejo</h2></div>
+    <ul class="rules card"><li>1. Hagan parejas, frente a frente.</li><li>2. El <b>guía</b> se mueve lento; el otro lo copia como un espejo.</li><li>3. Cuando suene <b>“¡Cambio!”</b>, cambian de guía.</li></ul>
+  </div>
+  <div class="esp">
+    <div class="ring small"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="eRing" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num" id="eNum">15</div></div>
+    <div>
+      <p class="mu" id="eRound" style="font-weight:800">Ronda 1 de 6</p>
+      <p class="eguia" id="eGuia">Guía: el más alto de la pareja</p>
+      <div class="emov" id="eMov">Estira los brazos al ESTE</div>
+    </div>
+  </div>
+  <div class="ctrl hostonly"><button class="btn cop" id="ePlay">▶ Empezar</button><button class="btn ghost" id="eNext">🔄 ¡Cambio!</button></div>
+</section>
+
+<!-- 13 · JUEGO 3: RULETA ACTIVA -->
+<section class="slide" data-quien="Todos" data-leo="saluda" data-id="ruleta" data-say="¡Que gire, que gire! 🎡">
   <div class="two" style="align-items:center">
     <div>
-      <span class="tag">Juego 2</span><h2>🎡 Ruleta activa</h2>
+      <span class="tag">Juego 3 · todos juntos</span><h2>🎡 Ruleta activa</h2>
       <p class="lead" style="margin-top:.4em">Gira la ruleta: todos <b>miran hacia esa dirección</b> y hacen el <b>ejercicio</b>.</p>
       <div class="card" style="margin-top:.8em;min-height:4.5em"><div class="result" id="rRes">¡Gira la ruleta!</div></div>
       <div class="ctrl hostonly" style="justify-content:flex-start;margin-top:.8em"><button class="btn cop" id="rSpin" style="font-size:1.2em">🎡 Girar</button></div>
@@ -327,18 +410,8 @@ body.host .phoneonly{display:none!important}
   </div>
 </section>
 
-<!-- 12 · JUEGO 3: CONGELADOS -->
-<section class="slide dark" data-quien="Todos" data-leo="off" data-id="congelados">
-  <div class="gamehead">
-    <div><span class="tag">Juego 3</span><h2>🧊 Congelados orientados</h2></div>
-    <ul class="rules card"><li>🎵 Con música: muévete, estira, baila.</li><li>🧊 Cuando pare: congélate en la pose y dirección que diga la pantalla.</li><li>😅 Quien se mueva, hace 3 sentadillas.</li></ul>
-  </div>
-  <div class="freeze wait" id="fBox"><div class="big" id="fBig">¿Listos?</div><div class="sub" id="fSub">Cuando suene la música, ¡a moverse!</div></div>
-  <div class="ctrl hostonly"><button class="btn cop" id="fPlay">▶ Música</button><button class="btn" id="fStop" style="background:#bfe3ff;color:#0b3a66">🧊 ¡Congelar!</button><button class="btn ghost" id="fAuto">⏯ Automático</button></div>
-</section>
-
-<!-- 13 · CIERRE -->
-<section class="slide dark" data-quien="Todos" data-leo="saluda">
+<!-- 14 · CIERRE -->
+<section class="slide dark" data-quien="Todos" data-leo="saluda" data-id="fin" data-say="¡Gracias por moverse conmigo! 🦁">
   <h1 data-a>¡Gracias!</h1>
   <div class="cols" data-a style="--d:.15">
     <div class="card"><p class="lead">🧭 <b>Orientarse</b> es saber dónde estás, hacia dónde vas y cómo llegar.</p></div>
@@ -359,6 +432,8 @@ body.host .phoneonly{display:none!important}
 <div id="pill"><span class="dot"></span>En vivo</div>
 <div id="hstat"></div>
 <div id="leo" aria-hidden="true"></div>
+<div id="leoBub"></div>
+<canvas id="confe"></canvas>
 
 <script>
 (()=>{
@@ -386,7 +461,8 @@ function go(i,opts={}){
   $('#barI').style.width=((i+1)/slides.length*100)+'%';
   document.body.classList.toggle('navdark',s.classList.contains('dark'));
   document.body.classList.toggle('navcop',s.classList.contains('cop'));
-  if(HOST){ setLeo(s.dataset.leo); S.slide=i; push(); if(s.dataset.id!=='congelados')stopGames(); }
+  if(HOST){ setLeo(s.dataset.leo); S.slide=i; push(); stopGames(); if(s.dataset.say)setTimeout(()=>{ if(slides[cur]===s)leoSay(s.dataset.say,'fx-jump'); },1100); }
+  if(s.dataset.id==='fin')setTimeout(confetti,400);
   else if(opts.user && live){ following=false; document.body.classList.remove('following'); }
 }
 $('#prev').onclick=()=>go(cur-1,{user:1});
@@ -483,8 +559,12 @@ rutDraw(0,RUT[0][2]*1000,false);
 /* ===== juego 1: brújula humana ===== */
 const BCMDS=['¡Mira al ESTE!','¡Mira al OESTE!','¡Mira al SUR!','¡Mira al NORTE!','¡Señala el NORESTE!','¡Señala el SUROESTE!','¡Gira 180 grados!','¡Brazo derecho al ESTE!','¡Brazo izquierdo al NORTE!','¡Estira los brazos al OESTE!','¡Inclina la cabeza al ESTE!','¡Da un paso al SUR!','¡Salta mirando al NORTE!','¡Señala el NOROESTE!','¡Mano derecha al SUR!'];
 let bAutoT=null;
-function showCmd(t){ const el=$('#bCmd'); el.textContent=t; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
-function bNew(){ let c; do{c=pick(BCMDS)}while(c===S.bcmd); S.bcmd=c; showCmd(c); say(c.replace(/[¡!]/g,'')); push(); }
+const DIRS=[['NORESTE',45],['SURESTE',135],['SUROESTE',225],['NOROESTE',315],['NORTE',0],['OESTE',270],['ESTE',90],['SUR',180]];
+let arrowAng=0;
+function showCmd(t){ const el=$('#bCmd'); el.textContent=t; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+  const d=DIRS.find(x=>t.includes(x[0])); let target = d? d[1] : (arrowAng+180);
+  let delta=((target-arrowAng)%360+540)%360-180; if(!d)delta=180; arrowAng+=delta+(delta===0?360:0); $('#bArrow').style.transform=`rotate(${arrowAng}deg)`; }
+function bNew(){ let c; do{c=pick(BCMDS)}while(c===S.bcmd); S.bcmd=c; showCmd(c); say(c.replace(/[¡!]/g,'')); push(); if(Math.random()<.3)setTimeout(()=>leoSay(pick(['¡Rápido! ⚡','¿Quién se equivocó? 👀','¡Muy bien! 👏','¡No te duermas! 😴']),'fx-jump',2500),1200); }
 function bStop(){ if(!bAutoT)return; clearInterval(bAutoT); bAutoT=null; $('#bAuto').classList.remove('on'); $('#bAuto').textContent='⏯ Automático'; }
 if(HOST){
   $('#bNew').onclick=bNew;
@@ -514,39 +594,52 @@ const RCOL=['#2F6FDB','#6C93DE','#E9A814','#D9932B','#E0563D','#C7553F','#2E9E68
 let wheelAng=0, rTimer=null;
 function rulShow(i){ const x=RUL[i]; $('#rRes').innerHTML=`Miren al <span style="color:${RCOL[i]}">${x[1]}</span>:<br>${x[2]}`; }
 function rulApply(ang,i,spinning){ $('#wheel').style.transform=`rotate(${ang}deg)`; clearTimeout(rTimer);
-  if(spinning){ $('#rRes').textContent='Girando… 🎡'; rTimer=setTimeout(()=>{rulShow(i); if(HOST)say('Miren al '+RUL[i][1]+'. '+RUL[i][2]);},4300); } else rulShow(i); }
+  if(spinning){ $('#rRes').textContent='Girando… 🎡'; rTimer=setTimeout(()=>{rulShow(i); if(HOST){say('Miren al '+RUL[i][1]+'. '+RUL[i][2]); leoSay('¡Todos al '+RUL[i][1]+'! 💪','fx-spin');}},4300); } else rulShow(i); }
 if(HOST)$('#rSpin').onclick=()=>{ const i=Math.floor(Math.random()*8); const target=(360-i*45)%360; const base=Math.ceil(wheelAng/360)*360; wheelAng=base+360*5+target+(Math.random()*16-8); S.rul={ang:wheelAng,i,t:Date.now()}; rulApply(wheelAng,i,true); push(); };
 
-/* ===== juego 3: congelados con música ===== */
-const POSES=[['NORTE','con los brazos arriba'],['ESTE','parado en un pie'],['SUR','tocando tus hombros'],['OESTE','con los brazos abiertos'],['NORESTE','como una estatua'],['SUR','con las manos en la cintura'],['NORTE','con las rodillas un poco dobladas'],['OESTE','señalando el techo'],['ESTE','con los brazos cruzados'],['SUROESTE','haciendo una T con los brazos']];
-let actx=null, mTimer=null, mStep=0, mNext=0, playing=false, fAutoT=null, fAuto=false;
-const BPM=118, SPB=60/BPM/4;
-const BASS=[45,45,57,45,41,41,53,41,48,48,60,48,43,43,55,43];
-const LEAD=[69,72,76,72,69,72,77,72,67,72,76,72,67,71,74,71];
-const mtof=m=>440*Math.pow(2,(m-69)/12);
-function noise(t,dur,vol,hp){ const b=actx.createBuffer(1,Math.ceil(actx.sampleRate*dur),actx.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1; const s=actx.createBufferSource(); s.buffer=b; const f=actx.createBiquadFilter(); f.type='highpass'; f.frequency.value=hp; const g=actx.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); s.connect(f).connect(g).connect(actx.destination); s.start(t); }
-function kick(t){ const o=actx.createOscillator(), g=actx.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(45,t+.12); g.gain.setValueAtTime(.9,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.3); }
-function bass(t,m){ const o=actx.createOscillator(), g=actx.createGain(), f=actx.createBiquadFilter(); o.type='sawtooth'; o.frequency.value=mtof(m); f.type='lowpass'; f.frequency.value=700; g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+SPB*1.8); o.connect(f).connect(g).connect(actx.destination); o.start(t); o.stop(t+SPB*2); }
-function blip(t,m){ const o=actx.createOscillator(), g=actx.createGain(); o.type='square'; o.frequency.value=mtof(m); g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.001,t+.12); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.13); }
-function schedule(){ while(mNext<actx.currentTime+.12){ const s=mStep%16, bar=Math.floor(mStep/16)%4, q=s>>2;
-    if(s%4===0)kick(mNext); if(s===4||s===12)noise(mNext,.18,.35,1200); if(s%2===1)noise(mNext,.05,.12,7000);
-    if(s%2===0)bass(mNext,BASS[bar*4+q]); if(s%4===2)blip(mNext,LEAD[bar*4+q]);
-    mNext+=SPB; mStep++; } }
-function musicPlay(){ if(!actx){ try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;} } actx.resume(); try{speechSynthesis.cancel()}catch(e){}
-  if(!playing){ playing=true; mNext=actx.currentTime+.05; mTimer=setInterval(schedule,25); }
-  S.frz={st:'play',t:Date.now()}; fDraw(S.frz); push(); }
-function musicStop(){ if(mTimer){clearInterval(mTimer);mTimer=null;} playing=false; }
-function freeze(){ musicStop(); const p=pick(POSES); S.frz={st:'stop',dir:p[0],pose:p[1],t:Date.now()}; fDraw(S.frz); push(); say('¡Congelados! Miren al '+p[0]+', '+p[1]); }
-function fDraw(f){ const box=$('#fBox'); if(!f)return;
-  if(f.st==='play'){ box.className='freeze play'; $('#fBig').innerHTML='<span class="dance">🎵</span> ¡A moverse! <span class="dance">💃</span>'; $('#fSub').textContent='Estira, baila, mueve los brazos…'; }
-  else { box.className='freeze stop'; $('#fBig').textContent='🧊 ¡CONGELADOS!'; $('#fSub').innerHTML=`Mirando al <b>${f.dir}</b> ${f.pose}`; } }
-function autoLoop(){ if(!fAuto)return; musicPlay(); fAutoT=setTimeout(()=>{ if(!fAuto)return; freeze(); fAutoT=setTimeout(autoLoop,6000); },5000+Math.random()*6000); }
-function fAutoOff(){ fAuto=false; clearTimeout(fAutoT); $('#fAuto').classList.remove('on'); $('#fAuto').textContent='⏯ Automático'; }
-function stopGames(){ musicStop(); if(HOST){ fAutoOff(); if(slides[cur].dataset.id!=='brujula')bStop(); } }
+/* ===== juego 2: el espejo ===== */
+const ESP=['Estira los brazos al ESTE','Inclina la cabeza hacia el NORTE','Gira el tronco al OESTE','Sube los hombros… y suéltalos','Brazos arriba, ¡crece!','Mano derecha al SUR, mano izquierda al NORTE'];
+const GUIA=['Guía: el más alto de la pareja','Guía: el otro 🔄','Guía: quien tenga el cabello más largo','Guía: el otro 🔄','Guía: quien cumpla años primero','Guía: el otro 🔄'];
+const EDUR=15000;
+const E={i:0,run:false,end:0,left:EDUR};
+function espDraw(i,leftMs){
+  const left=Math.max(0,leftMs);
+  $('#eRound').textContent='Ronda '+(i+1)+' de '+ESP.length; $('#eGuia').textContent=GUIA[i];
+  const mv=$('#eMov'); if(mv.textContent!==ESP[i]){ mv.textContent=ESP[i]; mv.classList.remove('go'); void mv.offsetWidth; mv.classList.add('go'); }
+  $('#eNum').textContent=Math.ceil(left/1000); $('#eRing').style.strokeDashoffset=(326.7*(1-left/EDUR)).toFixed(1);
+}
+function espPush(){ S.esp={i:E.i,run:E.run,left:E.run?E.end-Date.now():E.left}; push(); espDraw(E.i,S.esp.left); if(HOST)$('#ePlay').textContent=E.run?'⏸ Pausa':'▶ '+(E.left<EDUR?'Seguir':'Empezar'); }
+function espRound(i){ E.i=i%ESP.length; E.left=EDUR; E.end=Date.now()+EDUR; say('¡Cambio! '+GUIA[E.i].replace('🔄','')+'. '+ESP[E.i]); if(i>0)leoSay('¡Cambio! 🔄','fx-spin'); espPush(); }
+function espStop(){ if(!E.run)return; E.left=E.end-Date.now(); E.run=false; espPush(); }
 if(HOST){
-  $('#fPlay').onclick=musicPlay;
-  $('#fStop').onclick=()=>{ fAutoOff(); freeze(); };
-  $('#fAuto').onclick=()=>{ if(fAuto){ fAutoOff(); musicStop(); } else { fAuto=true; $('#fAuto').classList.add('on'); $('#fAuto').textContent='⏸ Parar automático'; autoLoop(); } };
+  $('#ePlay').onclick=()=>{ if(E.run){espStop();return;} E.run=true; if(E.left>=EDUR){ E.end=Date.now()+EDUR; say(GUIA[E.i]+'. '+ESP[E.i]); } else E.end=Date.now()+E.left; espPush(); };
+  $('#eNext').onclick=()=>{ E.run=true; espRound(E.i+1); };
+  setInterval(()=>{ if(!E.run)return; const left=E.end-Date.now(); if(left<=0){ if(E.i<ESP.length-1)espRound(E.i+1); else { E.run=false; E.left=EDUR; E.i=0; espPush(); say('¡Muy bien, parejas! Un aplauso.'); leoSay('¡Excelente! 👏','fx-spin'); } } else espDraw(E.i,left); },200);
+}
+espDraw(0,EDUR);
+function stopGames(){ if(!HOST)return; const id=slides[cur].dataset.id; if(id!=='brujula')bStop(); if(id!=='espejo')espStop(); }
+
+/* ===== león que habla ===== */
+const LEO_TIPS=['¡Recuerda respirar! 🌬️','¿Ya te estiraste hoy? 🙆','¡Endereza la espalda! 🧍','El sol sale por el Este ☀️','¡Toma agüita! 💧','¡Grrr! Aquí estoy atento 🦁'];
+const LEO_CLICK=['¡Grrr! 🦁','¡Jaja, cosquillas! 😆','¡Soy Leo, el león orientado!','¡A moverse! 💪','¿Dónde queda el Norte? 🧭'];
+let leoT=null, leoLast=Date.now();
+function leoSay(t,fx='fx-jump',ms=3800){
+  if(!HOST)return; const b=$('#leoBub'), L=$('#leo'); leoLast=Date.now();
+  b.textContent=t; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+  L.classList.remove('fx-jump','fx-spin','fx-roar'); void L.offsetWidth; if(fx)L.classList.add(fx);
+  clearTimeout(leoT); leoT=setTimeout(()=>{b.classList.remove('show');L.classList.remove('fx-jump','fx-spin','fx-roar');},ms);
+}
+if(HOST){
+  $('#leo').addEventListener('click',()=>leoSay(pick(LEO_CLICK),pick(['fx-jump','fx-spin','fx-roar'])));
+  setInterval(()=>{ if(Date.now()-leoLast>40000 && !document.body.classList.contains('leo-off')) leoSay(pick(LEO_TIPS),'fx-jump'); },5000);
+}
+
+/* ===== confeti ===== */
+function confetti(){
+  const cv=$('#confe'), ctx=cv.getContext('2d'); cv.width=innerWidth; cv.height=innerHeight;
+  const cols=['#2F6FDB','#E9A814','#E0563D','#2E9E68','#F2C14E','#fff'];
+  const ps=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,c:pick(cols),s:6+Math.random()*8}));
+  let f=0; (function tick(){ ctx.clearRect(0,0,cv.width,cv.height); ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();}); if(++f<360)requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height); })();
 }
 
 /* ===== QR ===== */
@@ -570,7 +663,7 @@ function hostInit(){
   BROKERS.forEach(u=>{ try{ const c=mqtt.connect(u,{clientId:'orpaH_'+rnd(),reconnectPeriod:3000,connectTimeout:8000,clean:true,keepalive:30}); c.on('connect',sendState); ['close','offline'].forEach(ev=>c.on(ev,sendState)); clients.push(c);}catch(e){} });
   setInterval(sendState,4000);
 }
-let tryIx=0, gen=0, phRut=null, lastRul=0, lastB='', lastF='', firstMsg=true;
+let tryIx=0, gen=0, phRut=null, phEsp=null, lastRul=0, lastB='', lastSlide=-1, firstMsg=true;
 function phoneConnect(room){
   if(typeof mqtt==='undefined')return;
   const g=++gen; const u=BROKERS[tryIx++%BROKERS.length];
@@ -587,10 +680,10 @@ function phoneState(st){
   if(st.rut){ phRut={i:st.rut.i,run:st.rut.run,end:Date.now()+st.rut.left}; rutDraw(st.rut.i,st.rut.left,st.rut.run); }
   if(st.bcmd&&st.bcmd!==lastB){ lastB=st.bcmd; showCmd(st.bcmd); }
   if(st.rul&&st.rul.t!==lastRul){ lastRul=st.rul.t; rulApply(st.rul.ang,st.rul.i,!firstMsg); }
-  const fk=st.frz?st.frz.st+st.frz.t:''; if(fk&&fk!==lastF){ lastF=fk; fDraw(st.frz); if(st.frz.st==='stop'&&!firstMsg&&navigator.vibrate)navigator.vibrate(200); }
+  if(st.esp){ if(phEsp&&st.esp.i!==phEsp.i&&!firstMsg&&navigator.vibrate)navigator.vibrate(150); phEsp={i:st.esp.i,run:st.esp.run,end:Date.now()+st.esp.left}; espDraw(st.esp.i,st.esp.left); }
   firstMsg=false;
 }
-setInterval(()=>{ if(!HOST&&phRut&&phRut.run)rutDraw(phRut.i,phRut.end-Date.now(),true); },250);
+setInterval(()=>{ if(HOST)return; if(phRut&&phRut.run)rutDraw(phRut.i,phRut.end-Date.now(),true); if(phEsp&&phEsp.run)espDraw(phEsp.i,phEsp.end-Date.now()); },250);
 
 if(HOST) hostInit();
 else { const room=P.get('sala'); if(room&&/^\d{4}$/.test(room)){ document.body.classList.add('following'); phoneConnect(room); } }
